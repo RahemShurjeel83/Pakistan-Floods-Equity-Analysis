@@ -1,0 +1,9 @@
+pandas
+geopandas
+folium
+requests
+statsmodels
+matplotlib
+openpyxl
+pypdf
+pytest

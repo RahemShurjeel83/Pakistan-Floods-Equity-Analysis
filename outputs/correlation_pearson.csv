@@ -1,0 +1,4 @@
+,exposed_pct,mpi,rainfall_mm
+exposed_pct,1.0,0.147,0.639
+mpi,0.147,1.0,0.16
+rainfall_mm,0.639,0.16,1.0

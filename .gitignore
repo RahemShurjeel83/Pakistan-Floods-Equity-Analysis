@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/raw/boundaries/*
+!data/raw/boundaries/pak_admin3.geojson
+data/raw/*.zip

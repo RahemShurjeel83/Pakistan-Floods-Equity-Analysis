@@ -1,0 +1,63 @@
+
+===== Model 1: exposed_pct ~ mpi_10 + rainfall_mm =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            exposed_pct   R-squared:                       0.411
+Model:                            OLS   Adj. R-squared:                  0.400
+Method:                 Least Squares   F-statistic:                     31.52
+Date:                Thu, 24 Dec 2026   Prob (F-statistic):           1.17e-11
+Time:                        17:38:57   Log-Likelihood:                -519.56
+No. Observations:                 119   AIC:                             1045.
+Df Residuals:                     116   BIC:                             1053.
+Df Model:                           2                                         
+Covariance Type:                  HC3                                         
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept     -20.8333      4.796     -4.344      0.000     -30.233     -11.434
+mpi_10          0.8174      1.269      0.644      0.519      -1.669       3.304
+rainfall_mm     0.0753      0.010      7.900      0.000       0.057       0.094
+==============================================================================
+Omnibus:                       23.400   Durbin-Watson:                   1.775
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               31.045
+Skew:                           1.047   Prob(JB):                     1.81e-07
+Kurtosis:                       4.370   Cond. No.                     1.45e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 1.45e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+===== Model 2: exposed_pct ~ mpi_10 + rainfall_mm + C(province) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            exposed_pct   R-squared:                       0.489
+Model:                            OLS   Adj. R-squared:                  0.466
+Method:                 Least Squares   F-statistic:                     18.07
+Date:                Thu, 24 Dec 2026   Prob (F-statistic):           3.87e-13
+Time:                        17:38:57   Log-Likelihood:                -511.12
+No. Observations:                 119   AIC:                             1034.
+Df Residuals:                     113   BIC:                             1051.
+Df Model:                           5                                         
+Covariance Type:                  HC3                                         
+=====================================================================================================
+                                        coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------
+Intercept                           -12.2974      5.740     -2.142      0.032     -23.548      -1.046
+C(province)[T.Khyber Pakhtunkhwa]    -8.0683      4.959     -1.627      0.104     -17.788       1.652
+C(province)[T.Punjab]                 2.2949      5.368      0.427      0.669      -8.227      12.816
+C(province)[T.Sindh]                 16.1538     11.257      1.435      0.151      -5.909      38.217
+mpi_10                                0.8163      1.569      0.520      0.603      -2.258       3.891
+rainfall_mm                           0.0536      0.015      3.463      0.001       0.023       0.084
+==============================================================================
+Omnibus:                       26.900   Durbin-Watson:                   1.830
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               45.282
+Skew:                           1.020   Prob(JB):                     1.47e-10
+Kurtosis:                       5.229   Cond. No.                     3.06e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 3.06e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
