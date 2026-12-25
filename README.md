@@ -48,6 +48,24 @@ None of these organisations has reviewed or endorsed this project.
 - Standardised names (`src/names.py`). 95 of 126 matched the flood file exactly at first; 119 of 121 units are in the final table. Duki and Shaheed Sikandar Abad have no flood data.
 - Two regressions, each with robust (HC3) standard errors and with errors clustered by division, then a priority screen with sensitivity checks.
 
+## How to run
+Tested on Windows 11 with Python 3.13, in a fresh copy of this repository.
+
+```
+git clone https://github.com/RahemShurjeel83/Pakistan-Floods-Equity-Analysis.git
+cd Pakistan-Floods-Equity-Analysis
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python run_all.py
+.venv\Scripts\python -m pytest
+```
+
+On macOS or Linux, use `python3 -m venv .venv` and then `.venv/bin/python` instead of `.venv\Scripts\python`.
+
+- The first run downloads the poverty report and the flood table (about 13 MB), so it needs internet.
+- Rainfall is already saved in `data/raw`, so it is not downloaded again. `src/get_rainfall.py` shows how it was collected.
+- Results are written to `outputs`. The tests should end with "3 passed".
+
 ## Limitations
 - **Exposure is not damage.** It means people living in or close to flooded areas.
 - Satellite data can miss short flash floods. A "-" in the flood file is treated as zero.
