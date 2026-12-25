@@ -6,7 +6,7 @@ Dep. Variable:            exposed_pct   R-squared:                       0.411
 Model:                            OLS   Adj. R-squared:                  0.400
 Method:                 Least Squares   F-statistic:                     31.52
 Date:                Fri, 25 Dec 2026   Prob (F-statistic):           1.17e-11
-Time:                        01:28:21   Log-Likelihood:                -519.56
+Time:                        01:31:50   Log-Likelihood:                -519.56
 No. Observations:                 119   AIC:                             1045.
 Df Residuals:                     116   BIC:                             1053.
 Df Model:                           2                                         
@@ -36,7 +36,7 @@ Dep. Variable:            exposed_pct   R-squared:                       0.411
 Model:                            OLS   Adj. R-squared:                  0.400
 Method:                 Least Squares   F-statistic:                     11.11
 Date:                Fri, 25 Dec 2026   Prob (F-statistic):           0.000230
-Time:                        01:28:21   Log-Likelihood:                -519.56
+Time:                        01:31:50   Log-Likelihood:                -519.56
 No. Observations:                 119   AIC:                             1045.
 Df Residuals:                     116   BIC:                             1053.
 Df Model:                           2                                         
@@ -66,7 +66,7 @@ Dep. Variable:            exposed_pct   R-squared:                       0.489
 Model:                            OLS   Adj. R-squared:                  0.466
 Method:                 Least Squares   F-statistic:                     18.07
 Date:                Fri, 25 Dec 2026   Prob (F-statistic):           3.87e-13
-Time:                        01:28:21   Log-Likelihood:                -511.12
+Time:                        01:31:50   Log-Likelihood:                -511.12
 No. Observations:                 119   AIC:                             1034.
 Df Residuals:                     113   BIC:                             1051.
 Df Model:                           5                                         
@@ -99,7 +99,7 @@ Dep. Variable:            exposed_pct   R-squared:                       0.489
 Model:                            OLS   Adj. R-squared:                  0.466
 Method:                 Least Squares   F-statistic:                     6.448
 Date:                Fri, 25 Dec 2026   Prob (F-statistic):           0.000325
-Time:                        01:28:21   Log-Likelihood:                -511.12
+Time:                        01:31:50   Log-Likelihood:                -511.12
 No. Observations:                 119   AIC:                             1034.
 Df Residuals:                     113   BIC:                             1051.
 Df Model:                           5                                         
@@ -124,3 +124,22 @@ Notes:
 [1] Standard Errors are robust to cluster correlation (CRV1)
 [2] The condition number is large, 3.06e+03. This might indicate that there are
 strong multicollinearity or other numerical problems.
+
+Districts with under 1% exposed: 35
+
+===== Model 1, extra check, fractional logit, HC3 errors: exposed_share ~ mpi_10 + rainfall_mm =====
+               coef  std err       p  low 95%  high 95%
+Intercept   -4.7388   0.4804  0.0000  -5.6805   -3.7972
+mpi_10       0.0461   0.1190  0.6983  -0.1872    0.2794
+rainfall_mm  0.0056   0.0007  0.0000   0.0042    0.0069
+Negative predictions: linear model 13 of 119, fractional logit 0
+
+===== Model 2, extra check, fractional logit, HC3 errors: exposed_share ~ mpi_10 + rainfall_mm + C(province) =====
+                                     coef  std err       p  low 95%  high 95%
+Intercept                         -4.7345   0.6510  0.0000  -6.0104   -3.4586
+C(province)[T.Khyber Pakhtunkhwa] -0.8641   0.5514  0.1171  -1.9448    0.2166
+C(province)[T.Punjab]              0.6745   0.5261  0.1998  -0.3566    1.7057
+C(province)[T.Sindh]               0.7465   0.6672  0.2632  -0.5612    2.0541
+mpi_10                             0.1155   0.1370  0.3992  -0.1531    0.3841
+rainfall_mm                        0.0047   0.0011  0.0000   0.0026    0.0068
+Negative predictions: linear model 17 of 119, fractional logit 0

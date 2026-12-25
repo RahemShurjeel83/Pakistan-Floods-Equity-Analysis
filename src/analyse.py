@@ -1,6 +1,9 @@
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
+from scipy.stats import norm
+from statsmodels.genmod.families import Binomial
 
 from names import key
 
@@ -44,6 +47,35 @@ for name, formula in models.items():
     for errors, result in results.items():
         report += (f"\n===== {name}, {errors}: {formula} =====\n"
                    f"{result.summary()}\n")
+
+# Extra check, added after the main results were known.
+# Exposure is a share from 0 to 1, but a straight line can go below 0.
+# A fractional logit always predicts between 0 and 1.
+report += f"\nDistricts with under 1% exposed: {(data['exposed_pct'] < 1).sum()}\n"
+for name, formula in models.items():
+    linear = smf.ols(formula, data=data).fit()
+    formula = formula.replace("exposed_pct", "exposed_share")
+    model = smf.glm(formula, data=data, family=Binomial())
+    result = model.fit()
+
+    # HC3 by hand: for this model statsmodels accepts "HC3" but calculates HC0
+    x = model.exog
+    fitted = np.asarray(result.fittedvalues)
+    weight = fitted * (1 - fitted)
+    bread = np.linalg.inv(x.T @ (x * weight[:, None]))
+    leverage = weight * ((x @ bread) * x).sum(axis=1)  # pull of each district
+    error = (data["exposed_share"].to_numpy() - fitted) / (1 - leverage)
+    scores = x * error[:, None]
+    std_err = np.sqrt(np.diag(bread @ (scores.T @ scores) @ bread))
+
+    table = pd.DataFrame({"coef": result.params, "std err": std_err})
+    table["p"] = 2 * norm.sf(abs(table["coef"] / table["std err"]))
+    table["low 95%"] = table["coef"] - norm.ppf(0.975) * table["std err"]
+    table["high 95%"] = table["coef"] + norm.ppf(0.975) * table["std err"]
+    report += (f"\n===== {name}, extra check, fractional logit, HC3 errors: "
+               f"{formula} =====\n{table.round(4).to_string()}\n"
+               f"Negative predictions: linear model {(linear.fittedvalues < 0).sum()}"
+               f" of {len(data)}, fractional logit {(fitted < 0).sum()}\n")
 
 print(report)
 with open("outputs/regression.txt", "w") as file:

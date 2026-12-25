@@ -21,6 +21,8 @@ Both models with two kinds of error estimate. Numbers are percentage points of e
 
 HC3 treats districts as independent. Neighbouring districts often flood together, so the second version groups the errors by division (32 divisions).
 
+**Extra check, added after the main results were known.** Exposure is a share from 0 to 1, so I also fitted a fractional logit, a model that always predicts between 0 and 1. With HC3 errors it also found no clear link with poverty (p = 0.70, within provinces p = 0.40). More rainfall still went with more exposure (p below 0.001 in both).
+
 ## Data sources and licences
 Downloaded 24 December 2026. The [MIT licence](LICENSE) covers only the code in this repository, not the data.
 
@@ -50,4 +52,5 @@ None of these organisations has reviewed or endorsed this project.
 - **Exposure is not damage.** It means people living in or close to flooded areas.
 - Satellite data can miss short flash floods. A "-" in the flood file is treated as zero.
 - Rainfall is modelled, not measured, and taken at one point per district.
+- The linear model fits weakly at low exposure. It predicts impossible negative values for 13 of 119 districts (17 within provinces), and 35 districts have under 1% exposed.
 - Grouping errors by division does not remove all links between neighbours. Districts on either side of a division border can still flood together, so the ranges may still be too narrow.
