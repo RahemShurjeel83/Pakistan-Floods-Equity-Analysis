@@ -1,3 +1,5 @@
+import shutil
+
 import folium
 import geopandas as gpd
 import pandas as pd
@@ -46,9 +48,13 @@ folium.GeoJson(
         aliases=["District", "Group", "Poor (%)", "Exposed (%)", "Rain (mm)"]),
 ).add_to(pakistan)
 
-legend = "".join(f'<div><span style="color:{c}">&#9632;</span> {g}</div>'
-                 for g, c in colours.items() if g != "No data")
+# Each square has a border, so the white one shows on the white box
+legend = "".join('<div><span style="display:inline-block;width:10px;height:10px;'
+                 f'border:1px solid #555555;background:{c}"></span> {g}</div>'
+                 for g, c in colours.items())
 pakistan.get_root().html.add_child(folium.Element(
     '<div style="position:fixed;bottom:30px;left:30px;z-index:999;'
     f'background:white;padding:10px;border:1px solid grey">{legend}</div>'))
 pakistan.save("outputs/flood_map.html")
+# docs/index.html is the published web page, so keep it the same as the map
+shutil.copy("outputs/flood_map.html", "docs/index.html")
