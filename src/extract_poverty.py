@@ -1,18 +1,9 @@
 import pandas as pd
 from pypdf import PdfReader
 
+from cleaning import read_row
+
 PROVINCES = ["KHYBER PAKHTUNKHWA", "PUNJAB", "SINDH", "BALOCHISTAN"]
-# Last words of the three names that wrap onto two lines in the PDF
-WRAPPED = ["Abad", "Khan"]
-
-
-def is_number(text):
-    try:
-        float(text.replace(",", ""))
-        return True
-    except ValueError:
-        return False
-
 
 reader = PdfReader("data/raw/mpi_2019_20.pdf")
 rows = []
@@ -29,18 +20,11 @@ for page in reader.pages[74:82]:
             province = line.title()
             continue
 
-        parts = line.split()
-        # A district row is a name followed by exactly 11 numbers
-        if len(parts) < 12 or not all(is_number(p) for p in parts[-11:]):
+        row = read_row(line, first_part)
+        if row is None or row[0] == "National":
             continue
 
-        name = " ".join(parts[:-11])
-        if name == "National":
-            continue
-        if name in WRAPPED:
-            name = first_part + " " + name
-
-        numbers = [float(p.replace(",", "")) for p in parts[-11:]]
+        name, numbers = row
         rows.append({
             "province": province,
             "district": name,

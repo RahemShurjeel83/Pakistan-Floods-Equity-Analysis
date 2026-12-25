@@ -1,19 +1,12 @@
 import pandas as pd
 
+from cleaning import combine_districts, to_number
 from names import key
 
-# Poverty: combine rows sharing a key, weighted by population
+# Poverty: one row per district, with the Karachi districts combined
 poverty = pd.read_csv("data/processed/poverty.csv")
 poverty["key"] = poverty["district"].map(key)
-for col in ["mpi", "headcount_pct"]:
-    poverty[col] = poverty[col] * poverty["population_share"]
-poverty = poverty.groupby("key", as_index=False).agg(
-    district=("district", "first"), province=("province", "first"),
-    mpi=("mpi", "sum"), headcount_pct=("headcount_pct", "sum"),
-    weight=("population_share", "sum"))
-poverty["mpi"] /= poverty["weight"]
-poverty["headcount_pct"] /= poverty["weight"]
-poverty.loc[poverty["key"] == "karachi", "district"] = "Karachi"
+poverty = combine_districts(poverty)
 
 # Flood: columns by position (name, flood area, population, exposed)
 flood = pd.read_excel("data/raw/unosat_flood_jul_aug_2022.xlsx",
@@ -23,9 +16,7 @@ flood.columns = ["name", "flood_km2", "population", "exposed"]
 flood["key"] = flood["name"].map(key)
 numeric = ["flood_km2", "population", "exposed"]
 for col in numeric:
-    text = flood[col].astype(str).str.replace(",", "").str.strip()
-    text = text.str.replace(r"^[-–—−]$", "0", regex=True)  # dash = no flood detected
-    number = pd.to_numeric(text, errors="coerce")
+    number = to_number(flood[col])
     bad = flood[number.isna() & flood[col].notna()]
     if len(bad):
         print(f"\nNot a number in {col}:")

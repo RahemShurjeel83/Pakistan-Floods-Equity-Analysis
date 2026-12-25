@@ -64,7 +64,7 @@ On macOS or Linux, use `python3 -m venv .venv` and then `.venv/bin/python` inste
 
 - The first run downloads the poverty report and the flood table (about 13 MB), so it needs internet.
 - Rainfall is already saved in `data/raw`, so it is not downloaded again. `src/get_rainfall.py` shows how it was collected.
-- Results are written to `outputs`. The tests should end with "3 passed".
+- Results are written to `outputs`. The tests should end with "6 passed".
 
 ## Limitations
 - **Exposure is not damage.** It means people living in or close to flooded areas.
