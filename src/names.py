@@ -11,7 +11,9 @@ ALIASES = {
     "kachhibolan": "kachhi", "kechturbat": "kech",
     "nasirabadtamboo": "nasirabad", "qillaabdullah": "killaabdullah",
     "qillasaifullah": "killasaifullah", "sheerani": "sherani",
-    "sibbi": "sibi", "shaheedsikandarabad": "surab",
+    "sibbi": "sibi",
+    # Renamed Surab: https://www.dawn.com/news/2014627 (11 July 2026)
+    "shaheedsikandarabad": "surab",
     "lowerdir": "dirlower", "upperdir": "dirupper",
     "chitralupper": "chitral", "chitrallower": "chitral",
     "kohistanupper": "kohistan", "kohistanlower": "kohistan",

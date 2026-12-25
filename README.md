@@ -46,6 +46,7 @@ None of these organisations has reviewed or endorsed this project.
 ## Method
 - Extracted 126 districts from the PDF; combined six Karachi districts (121 units).
 - Standardised names (`src/names.py`). 95 of 126 matched the flood file exactly at first; 119 of 121 units are in the final table. Duki and Shaheed Sikandar Abad have no flood data.
+- Shaheed Sikandar Abad is matched to Surab in the border and rainfall files, because the district was renamed ([Dawn, 11 July 2026](https://www.dawn.com/news/2014627)). This does not affect the results, as it is not in the final table.
 - Two regressions, each with robust (HC3) standard errors and with errors clustered by division, then a priority screen with sensitivity checks.
 
 ## How to run
