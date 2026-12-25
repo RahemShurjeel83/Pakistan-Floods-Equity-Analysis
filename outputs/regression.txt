@@ -1,12 +1,12 @@
 
-===== Model 1: exposed_pct ~ mpi_10 + rainfall_mm =====
+===== Model 1, HC3 errors: exposed_pct ~ mpi_10 + rainfall_mm =====
                             OLS Regression Results                            
 ==============================================================================
 Dep. Variable:            exposed_pct   R-squared:                       0.411
 Model:                            OLS   Adj. R-squared:                  0.400
 Method:                 Least Squares   F-statistic:                     31.52
-Date:                Thu, 24 Dec 2026   Prob (F-statistic):           1.17e-11
-Time:                        17:38:57   Log-Likelihood:                -519.56
+Date:                Fri, 25 Dec 2026   Prob (F-statistic):           1.17e-11
+Time:                        01:28:21   Log-Likelihood:                -519.56
 No. Observations:                 119   AIC:                             1045.
 Df Residuals:                     116   BIC:                             1053.
 Df Model:                           2                                         
@@ -29,14 +29,44 @@ Notes:
 [2] The condition number is large, 1.45e+03. This might indicate that there are
 strong multicollinearity or other numerical problems.
 
-===== Model 2: exposed_pct ~ mpi_10 + rainfall_mm + C(province) =====
+===== Model 1, errors clustered by division: exposed_pct ~ mpi_10 + rainfall_mm =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            exposed_pct   R-squared:                       0.411
+Model:                            OLS   Adj. R-squared:                  0.400
+Method:                 Least Squares   F-statistic:                     11.11
+Date:                Fri, 25 Dec 2026   Prob (F-statistic):           0.000230
+Time:                        01:28:21   Log-Likelihood:                -519.56
+No. Observations:                 119   AIC:                             1045.
+Df Residuals:                     116   BIC:                             1053.
+Df Model:                           2                                         
+Covariance Type:              cluster                                         
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept     -20.8333      8.059     -2.585      0.010     -36.629      -5.037
+mpi_10          0.8174      1.784      0.458      0.647      -2.680       4.314
+rainfall_mm     0.0753      0.017      4.533      0.000       0.043       0.108
+==============================================================================
+Omnibus:                       23.400   Durbin-Watson:                   1.775
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               31.045
+Skew:                           1.047   Prob(JB):                     1.81e-07
+Kurtosis:                       4.370   Cond. No.                     1.45e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)
+[2] The condition number is large, 1.45e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+===== Model 2, HC3 errors: exposed_pct ~ mpi_10 + rainfall_mm + C(province) =====
                             OLS Regression Results                            
 ==============================================================================
 Dep. Variable:            exposed_pct   R-squared:                       0.489
 Model:                            OLS   Adj. R-squared:                  0.466
 Method:                 Least Squares   F-statistic:                     18.07
-Date:                Thu, 24 Dec 2026   Prob (F-statistic):           3.87e-13
-Time:                        17:38:57   Log-Likelihood:                -511.12
+Date:                Fri, 25 Dec 2026   Prob (F-statistic):           3.87e-13
+Time:                        01:28:21   Log-Likelihood:                -511.12
 No. Observations:                 119   AIC:                             1034.
 Df Residuals:                     113   BIC:                             1051.
 Df Model:                           5                                         
@@ -59,5 +89,38 @@ Kurtosis:                       5.229   Cond. No.                     3.06e+03
 
 Notes:
 [1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 3.06e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+===== Model 2, errors clustered by division: exposed_pct ~ mpi_10 + rainfall_mm + C(province) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            exposed_pct   R-squared:                       0.489
+Model:                            OLS   Adj. R-squared:                  0.466
+Method:                 Least Squares   F-statistic:                     6.448
+Date:                Fri, 25 Dec 2026   Prob (F-statistic):           0.000325
+Time:                        01:28:21   Log-Likelihood:                -511.12
+No. Observations:                 119   AIC:                             1034.
+Df Residuals:                     113   BIC:                             1051.
+Df Model:                           5                                         
+Covariance Type:              cluster                                         
+=====================================================================================================
+                                        coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------
+Intercept                           -12.2974      6.942     -1.772      0.076     -25.903       1.308
+C(province)[T.Khyber Pakhtunkhwa]    -8.0683      8.163     -0.988      0.323     -24.067       7.930
+C(province)[T.Punjab]                 2.2949      8.144      0.282      0.778     -13.667      18.257
+C(province)[T.Sindh]                 16.1538     18.808      0.859      0.390     -20.710      53.017
+mpi_10                                0.8163      1.796      0.455      0.649      -2.703       4.336
+rainfall_mm                           0.0536      0.024      2.235      0.025       0.007       0.101
+==============================================================================
+Omnibus:                       26.900   Durbin-Watson:                   1.830
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               45.282
+Skew:                           1.020   Prob(JB):                     1.47e-10
+Kurtosis:                       5.229   Cond. No.                     3.06e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)
 [2] The condition number is large, 3.06e+03. This might indicate that there are
 strong multicollinearity or other numerical problems.

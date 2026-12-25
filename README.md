@@ -6,9 +6,20 @@ Were poorer districts more exposed to the 2022 floods, and which districts combi
 ![Priority map](outputs/map.png)
 
 ## Results
-1. **No clear link between poverty and exposure** (119 districts). A 0.1 higher poverty index went with +0.8 percentage points exposure, controlling for rainfall (95% interval -1.7 to +3.3, p = 0.52; R² = 0.41). Comparing within provinces gave a similar result (p = 0.60).
-2. **Rainfall was strongly associated with exposure:** about +7.5 points per 100 mm (+5.4 within provinces).
+1. **No clear link between poverty and exposure** (119 districts). A 0.1 higher poverty index went with +0.8 percentage points exposure, controlling for rainfall (R² = 0.41). Comparing within provinces gave a similar result. The ranges below include zero in every version.
+2. **Rainfall was strongly associated with exposure:** about +7.5 points per 100 mm. Within provinces it was +5.4, but this link is less certain than the HC3 errors suggest: p rises from below 0.001 to 0.025 when errors are grouped by division.
 3. **19 priority districts** are in both the poorest third and the most exposed third. **9 stay on the list** under every cut-off and both poverty measures tested: Badin, Jaffarabad, Kashmore, Nasirabad, Shikarpur, Sohbatpur, Sujawal, Tando Muhammad Khan, Thatta.
+
+Both models with two kinds of error estimate. Numbers are percentage points of exposure, with 95% ranges:
+
+| Model | Errors | Poverty, per 0.1 | p | Rainfall, per 100 mm | p |
+|---|---|---|---|---|---|
+| Main | HC3 | 0.8 (-1.7 to 3.3) | 0.52 | 7.5 (5.7 to 9.4) | below 0.001 |
+| Main | By division | 0.8 (-2.7 to 4.3) | 0.65 | 7.5 (4.3 to 10.8) | below 0.001 |
+| Within provinces | HC3 | 0.8 (-2.3 to 3.9) | 0.60 | 5.4 (2.3 to 8.4) | below 0.001 |
+| Within provinces | By division | 0.8 (-2.7 to 4.3) | 0.65 | 5.4 (0.7 to 10.1) | 0.025 |
+
+HC3 treats districts as independent. Neighbouring districts often flood together, so the second version groups the errors by division (32 divisions).
 
 ## Data sources and licences
 Downloaded 24 December 2026. The [MIT licence](LICENSE) covers only the code in this repository, not the data.
@@ -33,9 +44,10 @@ None of these organisations has reviewed or endorsed this project.
 ## Method
 - Extracted 126 districts from the PDF; combined six Karachi districts (121 units).
 - Standardised names (`src/names.py`). 95 of 126 matched the flood file exactly at first; 119 of 121 units are in the final table. Duki and Shaheed Sikandar Abad have no flood data.
-- Two regressions with robust (HC3) standard errors, then a priority screen with sensitivity checks.
+- Two regressions, each with robust (HC3) standard errors and with errors clustered by division, then a priority screen with sensitivity checks.
 
 ## Limitations
 - **Exposure is not damage.** It means people living in or close to flooded areas.
 - Satellite data can miss short flash floods. A "-" in the flood file is treated as zero.
 - Rainfall is modelled, not measured, and taken at one point per district.
+- Grouping errors by division does not remove all links between neighbours. Districts on either side of a division border can still flood together, so the ranges may still be too narrow.
