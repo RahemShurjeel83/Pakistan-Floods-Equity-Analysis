@@ -10,13 +10,25 @@ Were poorer districts more exposed to the 2022 floods, and which districts combi
 2. **Rainfall was strongly associated with exposure:** about +7.5 points per 100 mm (+5.4 within provinces).
 3. **19 priority districts** are in both the poorest third and the most exposed third. **9 stay on the list** under every cut-off and both poverty measures tested: Badin, Jaffarabad, Kashmore, Nasirabad, Shikarpur, Sohbatpur, Sujawal, Tando Muhammad Khan, Thatta.
 
-## Data (downloaded 24 December 2026)
-| Data | Source |
-|---|---|
-| Poverty | [Multidimensional Poverty Index Report 2019-20](https://ophi.org.uk/sites/default/files/2025-01/Pakistan_MPI_2019%E2%80%9320_%282024%29.pdf), Appendix D |
-| Flood exposure, 1 July to 31 August 2022 | [UNOSAT product 3346](https://unosat.org/products/3346) |
-| District borders | [OCHA boundaries on HDX](https://data.humdata.org/dataset/cod-ab-pak), admin 3 |
-| Rainfall, same period | [Open-Meteo historical API](https://open-meteo.com/) |
+## Data sources and licences
+Downloaded 24 December 2026. The [MIT licence](LICENSE) covers only the code in this repository, not the data.
+
+| Data | Source | Terms | In this repository? |
+|---|---|---|---|
+| Poverty | [Multidimensional Poverty Index Report 2019-20](https://ophi.org.uk/Publications/National-MPI/Pakistan-MPI-2019%E2%80%9320), Appendix D | None found in the report | Only the district figures used here |
+| Flood exposure, 1 July to 31 August 2022 | [UNOSAT product 3346](https://unosat.org/products/3346) | [Website terms](https://www.unitar.org/legal): non-commercial use with credit, written permission for substantial copies. UNOSAT shares [related flood data on HDX](https://data.humdata.org/dataset/satellite-detected-water-extents-between-01-and-29-august-2022-over-pakistan) under CC BY-SA | Only the district figures used here |
+| District borders, admin 3 | [OCHA boundaries on HDX](https://data.humdata.org/dataset/cod-ab-pak) | [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) | Yes. Simplified for the map |
+| Rainfall, same period | [Open-Meteo historical API](https://open-meteo.com/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Yes. Daily values added up per district |
+
+`src/download_data.py` fetches the poverty report and the flood table from their publishers.
+
+**Credits**
+- Poverty: Ministry of Planning, Development & Special Initiatives, Government of Pakistan, *Multidimensional Poverty Index Report 2019-20*, hosted by OPHI, University of Oxford.
+- Flood exposure: United Nations Satellite Centre (UNOSAT), UNITAR. A preliminary analysis, not yet validated in the field.
+- Borders: OCHA Field Information Services Section and WFP, through the Humanitarian Data Exchange.
+- Rainfall: [Weather data by Open-Meteo.com](https://open-meteo.com/).
+
+None of these organisations has reviewed or endorsed this project.
 
 ## Method
 - Extracted 126 districts from the PDF; combined six Karachi districts (121 units).
@@ -26,4 +38,4 @@ Were poorer districts more exposed to the 2022 floods, and which districts combi
 ## Limitations
 - **Exposure is not damage.** It means people living in or close to flooded areas.
 - Satellite data can miss short flash floods. A "-" in the flood file is treated as zero.
-- Rainfall is modelled,
+- Rainfall is modelled, not measured, and taken at one point per district.

@@ -219,3 +219,6 @@ __marimo__/
 data/raw/boundaries/*
 !data/raw/boundaries/pak_admin3.geojson
 data/raw/*.zip
+# Downloaded by src/download_data.py
+data/raw/mpi_2019_20.pdf
+data/raw/unosat_flood_jul_aug_2022.xlsx
